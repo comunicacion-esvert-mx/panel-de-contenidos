@@ -81,6 +81,7 @@ function tablaContenidos(filas) {
       h('td', { 'data-et': 'Estado' }, chipEstado(ESTADOS_CONTENIDO, c.estado)),
       h('td', { 'data-et': 'Fecha', class: 'small' }, fechaClave(c)),
       h('td', { class: 'nowrap no-imprimir' },
+        h('button', { type: 'button', class: 'icon', title: 'Imprimir', 'aria-label': `Imprimir ${c.nombre}`, onclick: () => imprimirContenido(c) }, icono('print', 18)),
         perm.editar ? h('button', { type: 'button', class: 'icon', title: 'Editar', 'aria-label': `Editar ${c.nombre}`, onclick: () => abrirFormulario(c) }, icono('edit', 18)) : null,
         perm.total ? h('button', { type: 'button', class: 'icon', title: 'Eliminar', 'aria-label': `Eliminar ${c.nombre}`, onclick: () => eliminar(c) }, icono('trash', 18)) : null))))));
 }

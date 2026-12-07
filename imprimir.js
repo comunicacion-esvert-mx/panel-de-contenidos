@@ -3,7 +3,7 @@
 import { h, fFecha, fFechaHora, fDinero, fNum, fPct } from './dom.js';
 import { S, perm, tabla, porId, nombre } from './state.js';
 import { CONFIG } from './config.js';
-import { ESTADOS_CONTENIDO, ESTADOS_PROYECTO, ESTADOS_ACTIVIDAD, PRIORIDADES, FORMATOS, PAGOS, IMPRESION_LUGAR, EJE_PROMOCION } from './constants.js';
+import { ESTADOS_CONTENIDO, ESTADOS_PROYECTO, ESTADOS_ACTIVIDAD, ESTADOS_SOLICITUD, PRIORIDADES, FORMATOS, PAGOS, IMPRESION_LUGAR, EJE_PROMOCION } from './constants.js';
 import { indice, estrellas, textoEstrellas } from './stats.js';
 
 const VACIO = '—';
@@ -169,4 +169,25 @@ export function imprimirProyecto(p) {
 
   const meta = [ESTADOS_PROYECTO[p.estado]?.t, nombre('ejes', p.eje_id), nombre('niveles', p.nivel_id)];
   return imprimirHoja(marco('Proyecto', p.nombre, meta, ...secciones), nombreArchivo(p.nombre));
+}
+
+// ---------------------------------------------------------------------------
+// Solicitud
+// ---------------------------------------------------------------------------
+export function imprimirSolicitud(sol) {
+  const proyectos = tabla('proyectos').filter((p) => p.solicitud_id === sol.id);
+  const secciones = [];
+  secciones.push(seccion('Datos de la solicitud', datos([
+    ['Quién solicita', sol.solicitante], ['Cargo o área de quien solicita', sol.cargo_solicitante], ['Nivel o área', nombre('niveles', sol.nivel_id)],
+    ['Fecha en que la pidieron', sol.fecha_solicitud ? fFecha(sol.fecha_solicitud) : null], ['Fecha en que la necesitan', sol.fecha_requerida ? fFecha(sol.fecha_requerida) : null],
+    ['Estado', ESTADOS_SOLICITUD[sol.estado]?.t], ['Prioridad', PRIORIDADES[sol.prioridad]?.t],
+  ])));
+  secciones.push(seccion('Descripción', sol.descripcion ? h('div', { class: 'copy' }, sol.descripcion) : h('p', { class: 'vacio-hoja' }, 'Sin descripción.')));
+  if (sol.notas) secciones.push(seccion('Notas internas', h('div', { class: 'copy' }, sol.notas)));
+  secciones.push(seccion('Proyectos creados a partir de esta solicitud', proyectos.length
+    ? tablaSimple(['Proyecto', 'Responsable', 'Periodo', 'Estado'],
+      proyectos.map((p) => [p.nombre, p.responsable, p.inicio || p.fin ? `${fFecha(p.inicio) || VACIO} a ${fFecha(p.fin) || VACIO}` : null, ESTADOS_PROYECTO[p.estado]?.t]))
+    : h('p', { class: 'vacio-hoja' }, 'Todavía no se ha creado un proyecto para esta solicitud.')));
+  const meta = [ESTADOS_SOLICITUD[sol.estado]?.t, `Prioridad ${PRIORIDADES[sol.prioridad]?.t || ''}`.trim(), nombre('niveles', sol.nivel_id)];
+  return imprimirHoja(marco('Solicitud', sol.titulo, meta, ...secciones), nombreArchivo(sol.titulo));
 }

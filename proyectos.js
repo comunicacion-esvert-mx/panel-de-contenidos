@@ -4,7 +4,7 @@ import { S, perm, tabla, porId, nombre, opcionesCat, responsables, recargar, rer
 import { ESTADOS_PROYECTO, ESTADOS_ACTIVIDAD, ESTADOS_CONTENIDO, EJE_PROMOCION } from './constants.js';
 import { chipEstado, chipEje, formulario, modal, confirmar, toast, vacio, boton, kpi, sinDato, chipPrioridad } from './ui.js';
 import { abrirContenido, abrirFormulario as nuevoContenido } from './contenidos.js';
-import { imprimirProyecto } from './imprimir.js';
+import { imprimirProyecto, imprimirContenido } from './imprimir.js';
 
 const filtros = { eje: '', estado: '', nivel: '' };
 let vistaPlan = 'lista';
@@ -24,14 +24,15 @@ export function render(cont, params) {
       perm.editar ? h('div', { class: 'acciones' }, boton('Nuevo proyecto', { icono: 'plus', clase: 'btn primary', onclick: () => abrirFormulario() })) : null),
     h('div', { class: 'filtros' }, sel('fp-eje', 'Eje', opcionesCat('ejes'), 'eje'), sel('fp-est', 'Estado', Object.entries(ESTADOS_PROYECTO).map(([v, e]) => ({ v, t: e.t })), 'estado'), sel('fp-niv', 'Nivel o área', opcionesCat('niveles'), 'nivel')),
     filas.length ? h('div', { class: 'tabla-wrap' }, h('table', { class: 'tabla tabla-cards' },
-      h('thead', null, h('tr', null, ...['Proyecto', 'Eje', 'Nivel o área', 'Responsable', 'Periodo', 'Avance', 'Estado'].map((t) => h('th', null, t)))),
+      h('thead', null, h('tr', null, ...['Proyecto', 'Eje', 'Nivel o área', 'Responsable', 'Periodo', 'Avance', 'Estado', ''].map((t) => h('th', null, t)))),
       h('tbody', null, ...filas.map((x) => { const pr = progreso(x); return h('tr', null,
         h('td', { 'data-et': 'Proyecto' }, h('a', { class: 'titulo', href: `#/proyectos/${x.id}`, style: 'text-decoration:underline;text-decoration-color:var(--verde);font-weight:700' }, x.nombre)),
         h('td', { 'data-et': 'Eje' }, h('div', { class: 'chips' }, chipEje(nombre('ejes', x.eje_id)), chipEje(nombre('ejes', x.eje_secundario_id), true))),
         h('td', { 'data-et': 'Nivel' }, nombre('niveles', x.nivel_id) || '—'), h('td', { 'data-et': 'Responsable' }, x.responsable || '—'),
         h('td', { 'data-et': 'Periodo', class: 'small' }, x.inicio || x.fin ? `${fFecha(x.inicio) || '—'} → ${fFecha(x.fin) || '—'}` : '—'),
         h('td', { 'data-et': 'Avance' }, pr.total ? `${pr.listas} de ${pr.total} actividades` : h('span', { class: 'muted' }, 'Sin actividades')),
-        h('td', { 'data-et': 'Estado' }, chipEstado(ESTADOS_PROYECTO, x.estado))); })))) : vacio('No hay proyectos con estos filtros.'));
+        h('td', { 'data-et': 'Estado' }, chipEstado(ESTADOS_PROYECTO, x.estado)),
+        h('td', { class: 'nowrap no-imprimir' }, h('button', { type: 'button', class: 'icon', title: 'Imprimir', 'aria-label': `Imprimir ${x.nombre}`, onclick: () => imprimirProyecto(x) }, icono('print', 18)))); })))) : vacio('No hay proyectos con estos filtros.'));
 }
 
 // ---------------------------------------------------------------------------
@@ -140,7 +141,8 @@ function contenidosProyecto(p, conts) {
   return h('div', null, h('div', { class: 'th', style: 'margin-bottom:12px' }, h('h2', null, 'Contenidos del proyecto'),
     perm.editar ? boton('Nuevo contenido', { icono: 'plus', clase: 'btn primary', onclick: () => nuevoContenido(null, { proyecto_id: p.id, nivel_id: p.nivel_id }) }) : null),
     conts.length ? h('ul', { class: 'lista-simple' }, ...conts.map((c) => h('li', null, h('div', { class: 'crece' }, h('button', { type: 'button', class: 'titulo', style: 'font-weight:700;background:none;border:0;cursor:pointer;color:var(--azul);text-align:left;text-decoration:underline;text-decoration-color:var(--verde)', onclick: () => abrirContenido(c.id) }, c.nombre),
-      h('div', { class: 'small muted' }, [nombre('tipos_contenido', c.tipo_id), nombre('actividades', c.actividad_id)].filter(Boolean).join(' · '))), chipPrioridad(c.prioridad), chipEstado(ESTADOS_CONTENIDO, c.estado))))
+      h('div', { class: 'small muted' }, [nombre('tipos_contenido', c.tipo_id), nombre('actividades', c.actividad_id)].filter(Boolean).join(' · '))), chipPrioridad(c.prioridad), chipEstado(ESTADOS_CONTENIDO, c.estado),
+      h('button', { type: 'button', class: 'icon no-imprimir', title: 'Imprimir contenido', 'aria-label': `Imprimir ${c.nombre}`, onclick: () => imprimirContenido(c) }, icono('print', 18)))))
       : vacio('Todavía no hay contenidos en este proyecto.'));
 }
 
