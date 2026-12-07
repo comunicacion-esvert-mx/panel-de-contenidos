@@ -34,9 +34,9 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
 
   try {
-    const url = Deno.env.get("https://nxrkjjjzpzywsolffnbn.supabase.co")!;
-    const anon = Deno.env.get("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im54cmtqamp6cHp5d3NvbGZmbmJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjE0MDEsImV4cCI6MjExMjE5NzQwMX0.3pf0N9jPTVTc6DJ78cTHJhhLvOJ6od4-9HPNyArjahM")!;
-    const service = Deno.env.get("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im54cmtqamp6cHp5d3NvbGZmbmJuIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5NjYyMTQwMSwiZXhwIjoyMTEyMTk3NDAxfQ.HAG8vj7rNlfH1GB9nWDU9zS6adTtqkl_aEU7poPEpFg")!;
+    const url = Deno.env.get("SUPABASE_URL")!;
+    const anon = Deno.env.get("SUPABASE_ANON_KEY")!;
+    const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
     // 1) Quién llama: se valida su sesión
     const authHeader = req.headers.get("Authorization") ?? "";
