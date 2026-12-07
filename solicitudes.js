@@ -4,6 +4,7 @@ import { S, perm, tabla, nombre, opcionesCat, recargar, rerender, mensajeError }
 import { ESTADOS_SOLICITUD, PRIORIDADES } from './constants.js';
 import { chipEstado, chipPrioridad, formulario, modal, confirmar, toast, vacio, boton } from './ui.js';
 import { abrirFormulario as nuevoProyecto } from './proyectos.js';
+import { imprimirSolicitud } from './imprimir.js';
 
 const filtros = { estado: '', q: '' };
 
@@ -28,7 +29,9 @@ export function render(cont) {
         h('td', { 'data-et': 'Fechas', class: 'small' }, `Pedida ${fFecha(s.fecha_solicitud)}`, s.fecha_requerida ? h('div', null, `Requerida ${fFecha(s.fecha_requerida)}`) : null),
         h('td', { 'data-et': 'Prioridad' }, chipPrioridad(s.prioridad)), h('td', { 'data-et': 'Estado' }, chipEstado(ESTADOS_SOLICITUD, s.estado)),
         h('td', { 'data-et': 'Proyectos' }, ps.length ? h('div', null, ...ps.map((p) => h('div', null, h('a', { href: `#/proyectos/${p.id}` }, p.nombre)))) : (perm.editar && ['aceptada', 'en_analisis', 'recibida'].includes(s.estado) ? h('button', { type: 'button', class: 'btn sm verde', onclick: () => nuevoProyecto(null, { solicitud_id: s.id, nombre: s.titulo, nivel_id: s.nivel_id, objetivo: s.descripcion }) }, 'Crear proyecto') : h('span', { class: 'muted' }, '—'))),
-        h('td', { class: 'nowrap' }, perm.editar ? h('button', { type: 'button', class: 'icon', title: 'Editar', 'aria-label': `Editar ${s.titulo}`, onclick: () => abrirFormulario(s) }, icono('edit', 18)) : null,
+        h('td', { class: 'nowrap no-imprimir' },
+          h('button', { type: 'button', class: 'icon', title: 'Imprimir', 'aria-label': `Imprimir ${s.titulo}`, onclick: () => imprimirSolicitud(s) }, icono('print', 18)),
+          perm.editar ? h('button', { type: 'button', class: 'icon', title: 'Editar', 'aria-label': `Editar ${s.titulo}`, onclick: () => abrirFormulario(s) }, icono('edit', 18)) : null,
           perm.total ? h('button', { type: 'button', class: 'icon', title: 'Eliminar', 'aria-label': `Eliminar ${s.titulo}`, onclick: async () => {
             if (await confirmar(`Se eliminará la solicitud “${s.titulo}”. Los proyectos creados a partir de ella se conservan.`, { si: 'Eliminar', peligro: true })) { try { await S.api.borrar('solicitudes', s.id); await recargar(); rerender(); toast('Solicitud eliminada.'); } catch (e) { toast(mensajeError(e), 'error'); } } } }, icono('trash', 18)) : null)); })))) : vacio('No hay solicitudes con estos filtros.'));
 }
