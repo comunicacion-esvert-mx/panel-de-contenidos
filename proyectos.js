@@ -4,6 +4,7 @@ import { S, perm, tabla, porId, nombre, opcionesCat, responsables, recargar, rer
 import { ESTADOS_PROYECTO, ESTADOS_ACTIVIDAD, ESTADOS_CONTENIDO, EJE_PROMOCION } from './constants.js';
 import { chipEstado, chipEje, formulario, modal, confirmar, toast, vacio, boton, kpi, sinDato, chipPrioridad } from './ui.js';
 import { abrirContenido, abrirFormulario as nuevoContenido } from './contenidos.js';
+import { imprimirProyecto } from './imprimir.js';
 
 const filtros = { eje: '', estado: '', nivel: '' };
 let vistaPlan = 'lista';
@@ -101,7 +102,8 @@ function detalle(cont, p) {
     h('div', { class: 'cab' }, h('div', null, h('h1', null, p.nombre),
       h('div', { class: 'chips', style: 'margin-top:8px' }, chipEje(nombre('ejes', p.eje_id)), chipEje(nombre('ejes', p.eje_secundario_id), true), chipEstado(ESTADOS_PROYECTO, p.estado), nombre('niveles', p.nivel_id) ? h('span', { class: 'tag' }, nombre('niveles', p.nivel_id)) : null),
       p.objetivo ? h('p', null, p.objetivo) : null),
-      h('div', { class: 'acciones' }, perm.editar ? boton('Editar', { icono: 'edit', onclick: () => abrirFormulario(p) }) : null,
+      h('div', { class: 'acciones no-imprimir' }, perm.editar ? boton('Editar', { icono: 'edit', onclick: () => abrirFormulario(p) }) : null,
+        boton('Imprimir', { icono: 'print', onclick: () => imprimirProyecto(p) }),
         perm.total ? boton('Eliminar', { icono: 'trash', clase: 'btn danger', onclick: async () => {
           if (await confirmar(`Se eliminará el proyecto “${p.name || p.nombre}” y sus actividades. Los contenidos no se borran, solo quedan sin proyecto.`, { si: 'Eliminar', peligro: true, titulo: 'Eliminar proyecto' })) { try { await S.api.borrar('proyectos', p.id); await recargar(); location.hash = '#/proyectos'; toast('Proyecto eliminado.'); } catch (e) { toast(mensajeError(e), 'error'); } } } }) : null)),
     h('div', { class: 'kpis' }, kpi(pr.total ? `${pr.listas}/${pr.total}` : '—', 'Actividades listas'), kpi(conts.length, 'Contenidos'), kpi(conts.filter((c) => c.estado === 'publicado').length, 'Publicados'),

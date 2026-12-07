@@ -292,3 +292,33 @@ dialog.modal::backdrop{background:rgba(18,59,93,.5)}
 @media print{.solo-imprimir{display:block!important}}
 
 .kpi-v.txt{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+
+/* ---------- Hoja imprimible de un contenido o proyecto ---------- */
+.hoja-imprimir{display:none}
+@media print{
+  body.imprimiendo-hoja > *:not(.hoja-imprimir){display:none!important}
+  body.imprimiendo-hoja .hoja-imprimir{display:block!important}
+}
+.hoja{font-family:"Montserrat",system-ui,sans-serif;color:var(--azul);font-size:10.5pt;line-height:1.45}
+.hoja-cab{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:3px solid var(--verde);margin-bottom:14px}
+.hoja-cab img{height:54px;width:auto}
+.hoja-cab .inst{flex:1}
+.hoja-cab .inst b{display:block;font-size:12.5pt}
+.hoja-cab .inst span{font-size:9pt;color:var(--gris)}
+.hoja-cab .fecha{font-size:9pt;color:var(--gris);text-align:right}
+.hoja h1{font-size:18pt;line-height:1.2;margin:0 0 8px;overflow-wrap:anywhere}
+.hoja h2{font-size:11.5pt;margin:16px 0 6px;padding-bottom:3px;border-bottom:1px solid var(--linea)}
+.hoja-meta{display:flex;flex-wrap:wrap;gap:6px}
+.hoja-meta span{border:1px solid var(--azul);border-radius:99px;padding:1px 10px;font-size:9pt;font-weight:600}
+.hoja section{break-inside:avoid-page}
+.hoja dl{display:grid;grid-template-columns:34% 1fr;margin:0}
+.hoja dt,.hoja dd{margin:0;padding:4px 8px;border-bottom:1px solid var(--linea)}
+.hoja dt{font-weight:700;color:var(--gris);font-size:9.5pt}
+.hoja dd{overflow-wrap:anywhere}
+.hoja .copy{white-space:pre-wrap;border-left:4px solid var(--verde);background:var(--azul-t);padding:8px 12px;border-radius:0 6px 6px 0}
+.hoja table{width:100%;border-collapse:collapse;font-size:9.5pt}
+.hoja th{background:var(--azul);color:#fff;text-align:left;padding:5px 8px;font-size:9pt}
+.hoja td{padding:5px 8px;border-bottom:1px solid var(--linea);vertical-align:top;overflow-wrap:anywhere}
+.hoja tr{break-inside:avoid}
+.hoja .vacio-hoja{color:var(--gris);font-style:italic;margin:0}
+.hoja-pie{display:flex;justify-content:space-between;margin-top:18px;padding-top:6px;border-top:1px solid var(--linea);font-size:8.5pt;color:var(--gris)}

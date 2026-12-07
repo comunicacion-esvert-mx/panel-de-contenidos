@@ -4,6 +4,7 @@ import { S, perm, tabla, porId, nombre, opcionesCat, responsables, recargar, rer
 import { ESTADOS_CONTENIDO, PRIORIDADES, FORMATOS, PAGOS, IMPRESION_LUGAR } from './constants.js';
 import { chipEstado, chipPrioridad, chipEje, etiqueta, enlace, formulario, modal, confirmar, pedirTexto, toast, vacio, sinDato, boton } from './ui.js';
 import { indice, interacciones, estrellas, textoEstrellas } from './stats.js';
+import { imprimirContenido } from './imprimir.js';
 
 const filtros = { q: '', estado: '', nivel: '', prioridad: '', proyecto: '', plataforma: '', responsable: '' };
 
@@ -210,6 +211,7 @@ export function abrirContenido(id) {
     m.pie.append(...[
       perm.total ? h('button', { type: 'button', class: 'btn danger', style: 'margin-right:auto', onclick: () => eliminar(c) }, icono('trash', 16), h('span', null, 'Eliminar')) : null,
       perm.editar ? h('button', { type: 'button', class: 'btn', onclick: () => { m.cerrar(); abrirFormulario(c); } }, icono('edit', 16), h('span', null, 'Editar')) : null,
+      h('button', { type: 'button', class: 'btn', onclick: () => imprimirContenido(c) }, icono('print', 16), h('span', null, 'Imprimir')),
       h('button', { type: 'button', class: 'btn primary', onclick: () => m.cerrar() }, 'Cerrar')].filter(Boolean));
   };
   pintar();
