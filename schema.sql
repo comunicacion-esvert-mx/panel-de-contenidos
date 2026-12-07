@@ -575,6 +575,12 @@ revoke insert, update, delete on public.historial, public.revisiones, public.inf
 revoke all on public.folio_contadores from authenticated;
 grant usage on all sequences in schema public to authenticated;
 
+-- La función admin-usuarios entra como service_role: darle acceso explícito (algunos proyectos nuevos ya no lo hacen solos)
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant execute on all functions in schema public to service_role;
+
 -- Funciones: solo usuarios con sesión (ping también lo usa la tarea de GitHub)
 revoke execute on function public.decidir_revision(uuid, text, text) from public, anon;
 revoke execute on function public.reabrir_contenido(uuid, text) from public, anon;

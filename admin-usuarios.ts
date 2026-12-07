@@ -46,11 +46,7 @@ Deno.serve(async (req) => {
 
     // 2) Debe ser administrador activo
     const admin = createClient(url, service, { auth: { persistSession: false } });
-    const { data: perfil, error: errPerfilLeer } = await admin.from("perfiles").select("rol, activo").eq("id", user.id).single();
-    if (errPerfilLeer) {
-      // Muestra la causa real (permisos de la base, perfil inexistente, etc.) en lugar de un "no puedes" genérico
-      return json({ error: "No se pudo leer tu perfil de administrador: " + errPerfilLeer.message }, 403);
-    }
+    const { data: perfil } = await admin.from("perfiles").select("rol, activo").eq("id", user.id).single();
     if (!perfil || perfil.rol !== "administrador" || !perfil.activo) {
       return json({ error: "Solo el administrador puede gestionar usuarios." }, 403);
     }
