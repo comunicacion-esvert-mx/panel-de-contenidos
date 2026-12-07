@@ -8,10 +8,12 @@
 // La llave "anon public" es pública por diseño: la seguridad la dan las reglas
 // de la base de datos. NUNCA pegues aquí la llave "service_role".
 // ============================================================================
+// CONFIGURACIÓN DEL PANEL
+// La llave "anon public" es pública por diseño. NUNCA pegues aquí la llave "service_role".
 export const CONFIG = {
-  MODO: 'demo',                       // 'demo' | 'supabase'
-  SUPABASE_URL: '',                   // https://xxxxxxxx.supabase.co
-  SUPABASE_ANON_KEY: '',              // llave "anon public"
+  MODO: 'supabase',
+  SUPABASE_URL: 'https://vzrqcmeyaewxluwsrpst.supabase.co',
+  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ6cnFjbWV5YWV3eGx1d3NycHN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NzQ3NzIsImV4cCI6MjExMjI1MDc3Mn0._BvBmTOEpO30jgjZNpryBZYaWE2lunHB5OChS4tEOEc',
   SUPABASE_JS: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.6/+esm',
   NOMBRE: 'Panel de Contenidos',
   INSTITUCION: 'Colegio Esvert',
