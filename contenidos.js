@@ -3,6 +3,7 @@ import { icono } from './icons.js';
 import { S, perm, tabla, porId, nombre, opcionesCat, responsables, recargar, rerender, mensajeError, cargoDe } from './state.js';
 import { ESTADOS_CONTENIDO, PRIORIDADES, FORMATOS, PAGOS, IMPRESION_LUGAR } from './constants.js';
 import { chipEstado, chipPrioridad, chipEje, etiqueta, enlace, formulario, modal, confirmar, pedirTexto, toast, vacio, sinDato, boton } from './ui.js';
+import { imprimirHoja, hojaContenido } from './imprimir.js';
 import { indice, interacciones, estrellas, textoEstrellas } from './stats.js';
 
 const filtros = { q: '', estado: '', nivel: '', prioridad: '', proyecto: '', plataforma: '', responsable: '' };
@@ -209,6 +210,7 @@ export function abrirContenido(id) {
     clear(m.pie); m.pie.hidden = false;
     m.pie.append(...[
       perm.total ? h('button', { type: 'button', class: 'btn danger', style: 'margin-right:auto', onclick: () => eliminar(c) }, icono('trash', 16), h('span', null, 'Eliminar')) : null,
+      h('button', { type: 'button', class: 'btn', onclick: async () => imprimirHoja(await hojaContenido(c)) }, icono('print', 16), h('span', null, 'Imprimir contenido')),
       perm.editar ? h('button', { type: 'button', class: 'btn', onclick: () => { m.cerrar(); abrirFormulario(c); } }, icono('edit', 16), h('span', null, 'Editar')) : null,
       h('button', { type: 'button', class: 'btn primary', onclick: () => m.cerrar() }, 'Cerrar')].filter(Boolean));
   };
@@ -381,7 +383,7 @@ function valorLegible(k, v) {
   if (/_en$|_para$/.test(k)) return fFechaHora(v);
   const s = String(v); return s.length > 60 ? s.slice(0, 57) + '…' : s;
 }
-function resumenCambio(x) {
+export function resumenCambio(x) {
   if (x.accion === 'insert') return x.tabla === 'contenidos' ? 'Creó el contenido.' : x.tabla === 'resultados' ? 'Capturó resultados.' : 'Registró montos.';
   if (x.accion === 'delete') return 'Eliminó el registro.';
   const partes = Object.entries(x.cambios || {}).filter(([k]) => !OCULTOS.has(k)).map(([k, v]) => {

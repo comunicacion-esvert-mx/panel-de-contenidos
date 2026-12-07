@@ -1,0 +1,3 @@
+Actualizacion 3: botones de impresion.
+Sube estos 4 archivos a la raiz de tu repositorio (reemplaza proyectos.js, contenidos.js, styles.css; imprimir.js es nuevo).
+NO toca config.js ni la base de datos.
