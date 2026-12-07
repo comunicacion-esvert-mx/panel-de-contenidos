@@ -9,9 +9,9 @@
 // de la base de datos. NUNCA pegues aquí la llave "service_role".
 // ============================================================================
 export const CONFIG = {
-  MODO: 'supabase',                       // 'demo' | 'supabase'
-  SUPABASE_URL: 'https://nxrkjjjzpzywsolffnbn.supabase.co',                   // https://xxxxxxxx.supabase.co
-  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im54cmtqamp6cHp5d3NvbGZmbmJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjE0MDEsImV4cCI6MjExMjE5NzQwMX0.3pf0N9jPTVTc6DJ78cTHJhhLvOJ6od4-9HPNyArjahM',              // llave "anon public"
+  MODO: 'demo',                       // 'demo' | 'supabase'
+  SUPABASE_URL: '',                   // https://xxxxxxxx.supabase.co
+  SUPABASE_ANON_KEY: '',              // llave "anon public"
   SUPABASE_JS: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.6/+esm',
   NOMBRE: 'Panel de Contenidos',
   INSTITUCION: 'Colegio Esvert',
